@@ -149,7 +149,7 @@ export function Hero() {
           <motion.div
             animate={reduced ? undefined : { y: [0, 12, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-5 left-4 z-20 rounded-2xl bg-ink px-5 py-3.5 text-on-ink shadow-float sm:-bottom-6 sm:left-8"
+            className="absolute -bottom-5 right-6 z-20 rounded-2xl bg-ink px-5 py-3.5 text-on-ink shadow-float sm:-bottom-6 sm:right-10"
           >
             <p className="font-display text-lg italic leading-none">Since 2007</p>
             <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-on-ink/55">
@@ -157,7 +157,7 @@ export function Hero() {
             </p>
           </motion.div>
 
-          <div className="absolute -right-2 bottom-16 z-20 hidden rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-lift backdrop-blur sm:block">
+          <div className="absolute -right-3 top-10 z-20 hidden rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-lift backdrop-blur sm:block">
             <p className="text-[0.7rem] uppercase tracking-[0.16em] text-muted">
               Artistry
             </p>

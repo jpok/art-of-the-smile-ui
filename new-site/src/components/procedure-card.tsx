@@ -24,7 +24,10 @@ export function ProcedureCard({
       <div
         className={cn(
           "relative overflow-hidden bg-background-alt",
-          featured ? "aspect-[16/10]" : "aspect-[4/3]"
+          featured ? "aspect-[16/10]" : "aspect-[4/3]",
+          // Cut-out subjects need a panel of their own or they float in a void.
+          procedure.imageFit === "contain" &&
+            "bg-gradient-to-br from-amber/18 via-background-alt to-ember/12"
         )}
       >
         <Image

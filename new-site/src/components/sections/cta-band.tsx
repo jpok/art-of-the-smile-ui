@@ -10,7 +10,7 @@ export function CtaBand() {
   return (
     <section className="shell py-20 sm:py-24">
       <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-background-alt ring-1 ring-line">
-        <div className="absolute inset-0 opacity-[0.14]" aria-hidden>
+        <div className="absolute inset-0 opacity-[0.14] dark:opacity-[0.07]" aria-hidden>
           <Image
             src="/art/art-5.webp"
             alt=""

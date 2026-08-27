@@ -46,10 +46,15 @@ export function Testimonials() {
 
         <div className="mt-14 overflow-hidden" ref={emblaRef}>
           <div className="flex">
-            {testimonials.map((testimonial) => (
+            {testimonials.map((testimonial, index) => (
               <figure
                 key={testimonial.reviewer}
-                className="min-w-0 flex-[0_0_100%] px-1 sm:px-6 lg:flex-[0_0_72%]"
+                className={cn(
+                  // The neighbouring cards peek in; dim them so the clipped text
+                  // reads as depth rather than as a layout mistake.
+                  "min-w-0 flex-[0_0_100%] px-1 transition-opacity duration-500 sm:px-6 lg:flex-[0_0_72%]",
+                  index === selected ? "opacity-100" : "opacity-35"
+                )}
               >
                 <div className="flex h-full flex-col gap-6 rounded-4xl border border-on-ink/10 bg-on-ink/5 p-8 backdrop-blur-sm sm:p-10">
                   <Quote className="h-8 w-8 text-ember" />
