@@ -128,30 +128,31 @@ export function Hero() {
             />
           </motion.div>
 
-          <div className="relative z-10 overflow-hidden rounded-[2.25rem] bg-white shadow-float ring-1 ring-black/5">
+          {/* The studio sweep is cut away, so the panel behind can carry the theme. */}
+          <div className="relative z-10 overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-amber/25 via-background-alt to-ember/15 shadow-float ring-1 ring-line">
+            <div
+              className="absolute inset-0 bg-[radial-gradient(circle_at_58%_38%,var(--surface)_0%,transparent_62%)]"
+              aria-hidden
+            />
             <Image
-              src="/invisalign-woman.webp"
+              src="/invisalign-woman-cutout.webp"
               alt="A patient holding a clear Invisalign aligner"
               width={1200}
               height={800}
               sizes="(min-width: 1024px) 46vw, 92vw"
-              className="h-full w-full object-cover"
+              className="relative h-full w-full object-cover"
               preload
-              {...blurProps("/invisalign-woman.webp")}
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
-              aria-hidden
+              {...blurProps("/invisalign-woman-cutout.webp")}
             />
           </div>
 
           <motion.div
             animate={reduced ? undefined : { y: [0, 12, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-5 left-4 z-20 rounded-2xl bg-foreground px-5 py-3.5 text-background shadow-float sm:-bottom-6 sm:left-8"
+            className="absolute -bottom-5 left-4 z-20 rounded-2xl bg-ink px-5 py-3.5 text-on-ink shadow-float sm:-bottom-6 sm:left-8"
           >
             <p className="font-display text-lg italic leading-none">Since 2007</p>
-            <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-background/55">
+            <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-on-ink/55">
               Invisalign provider
             </p>
           </motion.div>

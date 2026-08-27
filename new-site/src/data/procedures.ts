@@ -35,7 +35,7 @@ export const procedures: Procedure[] = [
       { label: "Check-ins", value: "Every 8 weeks" },
       { label: "Provider since", value: "2007" },
     ],
-    image: "/invisalign-woman.webp",
+    image: "/invisalign-woman-cutout.webp",
     imageAlt: "Patient holding a clear Invisalign aligner",
     imageFit: "contain",
     accent: "azure",

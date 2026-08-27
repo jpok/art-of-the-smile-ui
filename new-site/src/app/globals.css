@@ -24,6 +24,13 @@
   --azure: oklch(0.73 0.121 218);
   --azure-strong: oklch(0.62 0.126 226);
 
+  /*
+    Panels that are meant to read as "dark" in both themes. Deriving them from
+    --foreground would flip them to cream in dark mode, which reads as a bug.
+  */
+  --ink: oklch(0.225 0.018 50);
+  --on-ink: oklch(0.965 0.008 80);
+
   --shadow-color: 28 30% 22%;
   --ring: var(--ember);
 }
@@ -45,6 +52,10 @@
   --azure: oklch(0.78 0.11 216);
   --azure-strong: oklch(0.84 0.09 214);
 
+  /* Sits below the page background so dark panels still separate from the page. */
+  --ink: oklch(0.115 0.011 48);
+  --on-ink: oklch(0.945 0.008 78);
+
   --shadow-color: 24 40% 4%;
 }
 
@@ -54,6 +65,8 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
   --color-muted: var(--muted-foreground);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);

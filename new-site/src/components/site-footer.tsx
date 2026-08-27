@@ -8,7 +8,7 @@ import { BookingCta } from "@/components/booking/booking-cta"
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-foreground text-background">
+    <footer className="relative overflow-hidden bg-ink text-on-ink">
       <div className="grain absolute inset-0 opacity-40" aria-hidden />
       <div
         className="pointer-events-none absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-ember/20 blur-[130px]"
@@ -19,12 +19,12 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div className="max-w-sm space-y-6">
             <Link href="/" className="flex items-center gap-3">
-              <span className="relative block h-12 w-12 overflow-hidden rounded-xl bg-background/95">
+              <span className="relative block h-12 w-12 overflow-hidden rounded-xl bg-on-ink/95">
                 <Image src="/logo.webp" alt="" fill sizes="48px" className="object-contain" />
               </span>
               <span className="font-display text-lg italic">Art of the Smile</span>
             </Link>
-            <p className="text-sm leading-relaxed text-background/60">
+            <p className="text-sm leading-relaxed text-on-ink/60">
               A 21st century dental office with a new approach — a synergistic
               blend of artistry and technology, in the heart of Buckhead.
             </p>
@@ -36,7 +36,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="grid h-10 w-10 place-items-center rounded-full bg-background/10 text-background/70 transition-all duration-300 hover:-translate-y-0.5 hover:bg-ember hover:text-ember-foreground"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-on-ink/10 text-on-ink/70 transition-all duration-300 hover:-translate-y-0.5 hover:bg-ember hover:text-ember-foreground"
                 >
                   <SocialIcon name={social.icon} className="h-4 w-4" />
                 </a>
@@ -61,14 +61,14 @@ export function SiteFooter() {
           </FooterColumn>
 
           <div className="space-y-6">
-            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-background/45">
+            <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-ink/45">
               Visit
             </h3>
             <a
               href={site.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-start gap-3 text-sm text-background/70 transition-colors hover:text-background"
+              className="group flex items-start gap-3 text-sm text-on-ink/70 transition-colors hover:text-on-ink"
             >
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
               <span>
@@ -79,15 +79,15 @@ export function SiteFooter() {
             </a>
             <a
               href={site.phoneHref}
-              className="flex items-center gap-3 text-sm text-background/70 transition-colors hover:text-background"
+              className="flex items-center gap-3 text-sm text-on-ink/70 transition-colors hover:text-on-ink"
             >
               <Phone className="h-4 w-4 shrink-0 text-ember" />
               {site.phone}
             </a>
-            <ul className="space-y-1.5 text-sm text-background/55">
+            <ul className="space-y-1.5 text-sm text-on-ink/55">
               {officeHours.slice(0, 5).map((entry) => (
                 <li key={entry.label} className="flex gap-4">
-                  <span className="w-24 text-background/40">{entry.label}</span>
+                  <span className="w-24 text-on-ink/40">{entry.label}</span>
                   <span>{entry.display}</span>
                 </li>
               ))}
@@ -104,13 +104,13 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-background/10 pt-8 text-xs text-background/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-on-ink/10 pt-8 text-xs text-on-ink/45 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Art of the Smile · Brock F. Tekin, DMD ·
             All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href={site.newPatientFormUrl} target="_blank" className="hover:text-background">
+            <Link href={site.newPatientFormUrl} target="_blank" className="hover:text-on-ink">
               New patient form
             </Link>
             <BookingCta variant="link">Request an appointment</BookingCta>
@@ -130,7 +130,7 @@ function FooterColumn({
 }) {
   return (
     <div className="space-y-5">
-      <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-background/45">
+      <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-on-ink/45">
         {title}
       </h3>
       <ul className="space-y-3">{children}</ul>
@@ -143,7 +143,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <li>
       <Link
         href={href}
-        className="group inline-flex items-center gap-1.5 text-sm text-background/65 transition-colors hover:text-background"
+        className="group inline-flex items-center gap-1.5 text-sm text-on-ink/65 transition-colors hover:text-on-ink"
       >
         <span className="h-px w-0 bg-ember transition-all duration-300 group-hover:w-4" />
         {children}

@@ -88,10 +88,9 @@ export default async function ProcedurePage({ params }: Props) {
           <Reveal direction="right">
             <div
               className={cn(
-                "relative overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-line",
-                procedure.imageFit === "contain"
-                  ? "bg-white aspect-4/3"
-                  : "aspect-4/3"
+                "relative aspect-4/3 overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-line",
+                procedure.imageFit === "contain" &&
+                  "bg-gradient-to-br from-amber/18 via-background-alt to-ember/12"
               )}
             >
               <Image

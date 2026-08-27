@@ -29,7 +29,7 @@ export function TeamSection() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <Reveal direction="right" className="relative">
-            <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-black/5">
+            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-amber/20 via-surface to-ember/12 shadow-lift ring-1 ring-line">
               <Image
                 src={dentist.image}
                 alt={`${dentist.name}, DMD`}
@@ -40,11 +40,11 @@ export function TeamSection() {
                 {...blurProps(dentist.image)}
               />
             </div>
-            <div className="absolute -bottom-5 left-6 rounded-2xl bg-foreground px-5 py-3 text-background shadow-float">
+            <div className="absolute -bottom-5 left-6 rounded-2xl bg-ink px-5 py-3 text-on-ink shadow-float">
               <p className="font-display text-lg italic leading-none">
                 {dentist.name}
               </p>
-              <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-background/55">
+              <p className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-on-ink/55">
                 {dentist.role}
               </p>
             </div>
@@ -71,6 +71,16 @@ export function TeamSection() {
                 </li>
               ))}
             </ul>
+
+            <div className="relative h-14 w-full max-w-xs">
+              <Image
+                src="/degrees-cutout.webp"
+                alt="The Lovett School, Tulane University and Tufts University crests"
+                fill
+                sizes="320px"
+                className="object-contain object-left opacity-80 dark:opacity-95"
+              />
+            </div>
           </Reveal>
         </div>
 
@@ -82,7 +92,7 @@ export function TeamSection() {
                 onClick={() => setSelected(member)}
                 className="group block w-full text-left"
               >
-                <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-white ring-1 ring-black/5">
+                <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-gradient-to-b from-background-alt to-ember/12 ring-1 ring-line">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -91,7 +101,7 @@ export function TeamSection() {
                     className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                     {...blurProps(member.image)}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-neutral-950/5 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/75 via-neutral-950/5 to-transparent opacity-85 transition-opacity duration-500 group-hover:opacity-95" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                     <p className="font-display text-xl">{member.name}</p>
                     <p className="text-[0.72rem] uppercase tracking-[0.16em] text-white/70">
@@ -116,7 +126,7 @@ export function TeamSection() {
       >
         {selected ? (
           <motion.div className="grid sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)]">
-            <div className="relative hidden aspect-4/5 bg-white sm:block">
+            <div className="relative hidden aspect-4/5 bg-gradient-to-b from-background-alt to-ember/12 sm:block">
               <Image
                 src={selected.image}
                 alt={selected.name}

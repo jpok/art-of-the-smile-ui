@@ -94,17 +94,17 @@ export function BookingDialog({
   return (
     <Modal open={open} onClose={onClose} label="Request an appointment" className="max-w-5xl">
       <div className="grid max-h-[92vh] grid-cols-1 overflow-y-auto lg:max-h-[88vh] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-        <aside className="relative hidden flex-col justify-between gap-10 bg-foreground p-9 text-background lg:flex">
+        <aside className="relative hidden flex-col justify-between gap-10 bg-ink p-9 text-on-ink lg:flex">
           <div className="grain absolute inset-0 opacity-40" aria-hidden />
           <div className="relative space-y-6">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-background/55">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-on-ink/55">
               Art of the Smile
             </p>
-            <h2 className="font-display text-[2.1rem] leading-[1.12] text-background">
+            <h2 className="font-display text-[2.1rem] leading-[1.12] text-on-ink">
               Let&rsquo;s find a time that
               <span className="block italic text-amber">works for you.</span>
             </h2>
-            <p className="text-sm leading-relaxed text-background/65">
+            <p className="text-sm leading-relaxed text-on-ink/65">
               Send us a request and a member of the team will confirm your
               appointment by phone. Prefer to talk it through? Call us directly.
             </p>
@@ -113,15 +113,15 @@ export function BookingDialog({
           <div className="relative space-y-5 text-sm">
             <a
               href={site.phoneHref}
-              className="group flex items-center gap-3 text-background transition-colors hover:text-amber"
+              className="group flex items-center gap-3 text-on-ink transition-colors hover:text-amber"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-background/10">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-on-ink/10">
                 <Phone className="h-4 w-4" />
               </span>
               {site.phone}
             </a>
-            <div className="flex items-start gap-3 text-background/70">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-background/10">
+            <div className="flex items-start gap-3 text-on-ink/70">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-on-ink/10">
                 <MapPin className="h-4 w-4" />
               </span>
               <span>
@@ -131,14 +131,14 @@ export function BookingDialog({
                 {site.address.postalCode}
               </span>
             </div>
-            <div className="flex items-start gap-3 text-background/70">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-background/10">
+            <div className="flex items-start gap-3 text-on-ink/70">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-on-ink/10">
                 <Clock className="h-4 w-4" />
               </span>
               <ul className="space-y-1">
                 {officeHours.slice(0, 5).map((entry) => (
                   <li key={entry.label} className="flex gap-3">
-                    <span className="w-24 text-background/50">{entry.label}</span>
+                    <span className="w-24 text-on-ink/50">{entry.label}</span>
                     <span>{entry.display}</span>
                   </li>
                 ))}
@@ -146,7 +146,7 @@ export function BookingDialog({
             </div>
           </div>
 
-          <p className="relative flex items-center gap-2 text-xs text-background/45">
+          <p className="relative flex items-center gap-2 text-xs text-on-ink/45">
             <ShieldCheck className="h-3.5 w-3.5" />
             We never share your information.
           </p>

@@ -74,7 +74,7 @@ export function Section({
       className={cn(
         "relative py-20 sm:py-28 lg:py-32",
         tone === "alt" && "bg-background-alt",
-        tone === "ink" && "bg-foreground text-background",
+        tone === "ink" && "bg-ink text-on-ink",
         className
       )}
     >

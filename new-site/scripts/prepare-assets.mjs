@@ -12,6 +12,7 @@ import { mkdir, readdir, copyFile, writeFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { cutout } from './lift-white-sweep.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -45,8 +46,33 @@ async function* walk(dir, prefix = '') {
   }
 }
 
+/**
+ * Portraits shot on a seamless white sweep. A transparent copy of each is emitted so
+ * the subject can sit on a themed panel instead of punching a white rectangle through
+ * the page in dark mode.
+ */
+const SWEEP_PORTRAITS = [
+  'brock',
+  'sterling',
+  'jore',
+  'christina',
+  'evelina',
+  'invisalign-woman',
+  // Not a portrait, but the three school crests are line art on the same white.
+  'degrees',
+]
+
 const blurMap = {}
 let savedBytes = 0
+
+async function preview(input) {
+  const buffer = await sharp(input, { failOn: 'none' })
+    .rotate()
+    .resize(20, 20, { fit: 'inside' })
+    .webp({ quality: 40 })
+    .toBuffer()
+  return `data:image/webp;base64,${buffer.toString('base64')}`
+}
 
 async function main() {
   const files = []
@@ -87,20 +113,23 @@ async function main() {
       .webp({ quality, effort: 6 })
       .toFile(to)
 
-    const preview = await sharp(from, { failOn: 'none' })
-      .rotate()
-      .resize(20, 20, { fit: 'inside' })
-      .webp({ quality: 40 })
-      .toBuffer()
-
     const written = await stat(to)
     const original = await stat(from)
     savedBytes += original.size - written.size
 
-    blurMap[`/${outputPath}`] = `data:image/webp;base64,${preview.toString('base64')}`
+    blurMap[`/${outputPath}`] = await preview(from)
     console.log(
       `${relativePath} → ${outputPath}  ${kb(original.size)} → ${kb(written.size)}`
     )
+  }
+
+  console.log('\nLifting white sweeps…')
+  for (const name of SWEEP_PORTRAITS) {
+    const from = path.join(publicDir, `${name}.webp`)
+    const to = path.join(publicDir, `${name}-cutout.webp`)
+    const removed = await cutout(from, to)
+    blurMap[`/${name}-cutout.webp`] = await preview(to)
+    console.log(`${name}: removed ${removed}% of the frame`)
   }
 
   const generated = [
