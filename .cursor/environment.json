@@ -1,0 +1,17 @@
+{
+  "name": "art-of-the-smile-ui",
+  "install": "npm ci --prefer-offline --no-audit",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "NUXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--openssl-legacy-provider HOST=0.0.0.0 npm run dev",
+      "description": "Nuxt dev server with hot reload on http://localhost:3000 (openssl-legacy-provider is required for webpack 4 on Node 17+)."
+    }
+  ],
+  "ports": [
+    {
+      "name": "web server",
+      "port": 3000
+    }
+  ]
+}
