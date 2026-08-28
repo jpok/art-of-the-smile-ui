@@ -73,6 +73,7 @@ export default function TechnologyPage() {
                           fill
                           sizes="44px"
                           className="object-contain transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110"
+                          unoptimized
                         />
                       </span>
                       {item.logo ? (
@@ -82,7 +83,9 @@ export default function TechnologyPage() {
                             alt={item.logoAlt ?? ""}
                             fill
                             sizes="96px"
-                            className="object-contain"
+                            // Both partner marks are dark-on-transparent, so they
+                            // vanish on the dark theme; invert and restore the hue.
+                            className="object-contain dark:invert dark:hue-rotate-180"
                           />
                         </span>
                       ) : null}

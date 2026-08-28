@@ -55,6 +55,7 @@ export function TechnologyPreview() {
                         fill
                         sizes="40px"
                         className="object-contain transition-transform duration-500 group-hover:scale-110"
+                        unoptimized
                       />
                     </span>
                     {item.stat ? (
