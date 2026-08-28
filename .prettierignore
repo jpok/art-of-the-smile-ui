@@ -1,6 +1,9 @@
 ###
 # Place your Prettier ignore content here
 
+# The Next.js rebuild uses its own formatting conventions.
+new-site/
+
 ###
 # .gitignore content is duplicated here due to https://github.com/prettier/prettier/issues/8506
 
