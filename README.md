@@ -1,6 +1,13 @@
 # art-of-the-smile-ui
 
-## Build Setup
+> **The rebuild lives in [`new-site/`](./new-site).** It is a Next.js replacement for the
+> Nuxt 2 app documented below, and is what gets deployed to Vercel (set the project's
+> Root Directory to `new-site`). See [`new-site/README.md`](./new-site/README.md).
+>
+> Everything at the repository root is the original Nuxt site, kept for reference — the
+> rebuild's image pipeline reads its source photography from `static/`.
+
+## Build Setup (legacy Nuxt site)
 
 ```bash
 # install dependencies
